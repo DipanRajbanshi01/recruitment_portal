@@ -10,8 +10,6 @@ const jobRoutes = require('./routes/jobRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const userRoutes = require('./routes/userRoutes');
 
-connectDB();
-
 const app = express();
 app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
@@ -31,4 +29,8 @@ app.get('/api/health', (req, res) => res.json({ success: true, message: 'OK' }))
 app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const start = async () => {
+  await connectDB();
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+};
+start();
